@@ -11,6 +11,13 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Features
+
+- Product search by name or description
+- Category filtering for Clothing, Footwear, and Accessories
+- Combined search and category filtering
+- In-memory shopping cart
+
 ## Testing
 
 ```bash
