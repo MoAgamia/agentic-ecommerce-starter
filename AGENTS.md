@@ -16,6 +16,35 @@ The main routes are `/` (featured products) and `/cart`. Shared UI lives in `com
 - Do not claim a check passed unless it was run; report relevant failures and checks that could not be run.
 - Delegate only substantial, independent work. Keep delegated tasks bounded, provide acceptance criteria, and integrate results against the actual code. Do not start a fixed agent chain for a small or single-file task.
 
+## Intent and success criteria
+
+- Start by identifying the requested outcome, affected files, and observable acceptance criteria.
+- Success means the repository behavior is correct, applicable checks actually run and pass or are reported accurately, and no unrelated feature or architecture is changed.
+
+## Task decomposition and handoffs
+
+1. Read repository guidance and only applicable role/skill/constraint documents.
+2. Split substantial independent work only when ownership is clear and files can be edited safely.
+3. Use `frontend-developer` for implementation, `tester` for focused automated coverage, `browser-validator` for direct browser evidence, and `orchestrator` only for meaningful cross-area coordination.
+4. Hand back concrete acceptance criteria and observed failure evidence rather than vague status updates.
+
+## State and recovery
+
+- Keep acceptance criteria, changed files, commands, outcomes, and blockers visible in the final handoff.
+- When a check fails, distinguish implementation defects, test defects, and environment limitations.
+- Make a targeted correction and rerun directly affected checks. Stop after three implementation/verification cycles; report unresolved blockers instead of continuing indefinitely.
+
+## Human guardrails
+
+- Ask for human input for materially different product behavior, consequential architecture, authorization, or explicit approval.
+- Do not interrupt for choices resolvable from existing implementation and repository conventions.
+
+## Evaluation and observability
+
+- Use lint for every code/test/config edit.
+- Select typecheck, build, E2E, and browser validation according to the change; documentation-only edits need no build unless a documentation check exists.
+- Every final report must separate pass, fail, skip, and unavailable checks.
+
 ## Validation commands
 
 Use the repository's pnpm scripts:

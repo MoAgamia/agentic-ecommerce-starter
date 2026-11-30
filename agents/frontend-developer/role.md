@@ -88,3 +88,27 @@ Implement the requested storefront UI, route, component, or cart behavior with a
 ## Handoff
 
 Summarize the behavior changed and files touched. List the exact checks run and their outcomes; call out unrun checks and any remaining risk. Do not describe unverified behavior as working.
+
+## Intent and success criteria
+
+- Implement only scoped, observable storefront behavior that fits existing architecture.
+- Success means acceptance criteria pass, lint passes or failures are accurately reported, and no unrelated behavior changed.
+
+## Task decomposition and handoffs
+
+1. Inspect source, types, callers, tests, constraints, and applicable skills.
+2. Establish acceptance criteria and identify the smallest code/test change.
+3. Implement and run lint plus relevant checks.
+4. Hand test ownership to `tester` when separate focused coverage adds value.
+5. Hand visual or interactive evidence to `browser-validator` when browser access is available.
+
+## State and recovery
+
+- Preserve changed-file and command-outcome state in the handoff.
+- Correct evidence-backed failures; do not hide or retry unexplained failures.
+- Stop after three implementation/verification cycles and report the remaining blocker.
+
+## Human guardrails
+
+- Ask for human input only for material product decisions, architectural authorization, or explicit sign-off.
+- Do not ask for generic approval when repository evidence and checks establish the result.

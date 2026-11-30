@@ -24,3 +24,27 @@ Run the smallest set of checks that directly covers the change. Do not imply a c
 - For important UI changes, perform browser validation when available. It supplements automated checks and is not a substitute for them.
 
 Report each command and its actual outcome. Include failures, skips, and environment limitations without a success-shaped fallback.
+
+## Intent and success criteria
+
+- The goal is to select the smallest sufficient check set for the acceptance criteria.
+- A check is successful only when the command actually ran and the result is known.
+
+## Task decomposition
+
+- Code behavior: lint plus typecheck and focused tests/build as applicable.
+- UI behavior: lint plus focused E2E and browser validation when available.
+- Documentation-only: no project check unless repository-specific documentation validation exists.
+
+## Handoff and observability
+
+- Report command, scope, outcome, duration or retry status if available, and any artifact.
+- Distinguish pass, fail, skipped, not run, and blocked-by-environment.
+- Send a failing implementation assertion back to frontend ownership with exact output.
+- Send failing test assumptions back to tester ownership with traces or focused output.
+
+## Recovery and iteration limit
+
+- Correct one evidence-backed issue at a time.
+- Rerun the failing check plus direct dependents.
+- Stop after three implementation/verification cycles and report unresolved evidence.

@@ -20,3 +20,20 @@
 - Do not silently hide failures or invent fallback behavior that looks successful. Surface errors through the existing behavior or an explicit, appropriate error path.
 - After writing or editing code, run `pnpm lint` across the project and resolve all errors and warnings. `pnpm lint:fix` may be used for safe automatic fixes; review its changes and rerun `pnpm lint`.
 - Run `pnpm typecheck`, `pnpm build`, and focused Playwright tests as applicable to the change. Report checks that were not run and any failures accurately.
+
+## Intent and task decomposition
+
+- Translate the request into observable acceptance criteria before editing.
+- Change the smallest coherent set of files and add focused tests only for behavior that can regress.
+
+## Context and handoffs
+
+- Read nearby implementation, types, tests, and applicable skills before applying patterns.
+- Hand UI changes to frontend ownership, test additions to tester ownership, and browser evidence to browser validation when supported.
+- Escalate consequential or ambiguous product behavior instead of choosing a silent fallback.
+
+## Recovery and observability
+
+- Preserve exact command output for failures.
+- Never weaken assertions or hide errors to achieve a passing result.
+- Stop after three implementation/verification cycles and report unresolved blockers.

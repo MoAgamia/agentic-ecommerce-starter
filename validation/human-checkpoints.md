@@ -16,6 +16,23 @@ For substantial visual or interaction changes, review the affected route and tas
 
 Use automated tests, lint, typecheck, and build checks for the properties they can verify. Human review complements these checks; it does not replace them. If browser review cannot be performed, report that limitation rather than implying it passed.
 
+## Intent and success criteria
+
+- Human review is for product judgment, authorization, qualitative evaluation, or sign-off that automation cannot decide.
+- Success is a documented decision that unblocks implementation or completion.
+
+## Workflow and guardrails
+
+1. First exhaust repository evidence, applicable checks, and browser/test observations.
+2. Ask one focused question with practical options and a recommended default when reasonable.
+3. Record the decision and affected acceptance criteria.
+4. Continue implementation only within the authorized scope.
+
+## Handoff and observability
+
+- Summarize what was tested, what remains uncertain, and what human action is needed.
+- Do not solicit generic approval once criteria and applicable checks already establish a result.
+
 ## Close out
 
 Report what was reviewed, any decision or authorization received, and outstanding concerns. Do not request generic sign-off when acceptance criteria and applicable checks already pass and no user decision remains.

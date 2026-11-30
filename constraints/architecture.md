@@ -16,3 +16,21 @@
 - Reuse existing types and modules before adding new abstractions. Avoid dependencies, services, persistence, or infrastructure unless the task calls for them.
 - Preserve existing user-visible behavior outside the requested scope. If a change would alter the architecture or add a new system boundary, make that scope explicit.
 - Use the `@/` import alias for project modules and follow the existing App Router conventions.
+
+## Intent and task decomposition
+
+- Apply these boundaries before implementation: identify the requested behavior, affected route/component/data/context/test, and acceptance criteria.
+- Keep a change local; do not introduce a framework, service, or infrastructure abstraction for a simple store update.
+
+## Handoffs and guardrails
+
+- Frontend implementation owns the route/component/data/context change.
+- Testing verifies observable behavior and cart contracts.
+- Browser validation supplements evidence for relevant UI flows.
+- Escalate architecture or persistence decisions to the human rather than silently changing the starter's scope.
+
+## Verification and recovery
+
+- Inspect callers and tests before changing a stable identifier or data shape.
+- Run lint after code changes and relevant type/build/E2E checks.
+- If architecture assumptions conflict with source evidence, stop the assumption, report it, and adjust through repository evidence.
