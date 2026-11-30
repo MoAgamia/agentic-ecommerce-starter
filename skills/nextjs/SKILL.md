@@ -14,3 +14,33 @@ description: Use when changing routes, layouts, rendering, metadata, or componen
 - Verify code changes with `pnpm typecheck` and `pnpm build` as relevant. For route or interactive behavior, also run the focused Playwright E2E tests.
 
 Do not infer that a backend, route handlers, authentication, or checkout exists; inspect the implementation and keep the requested scope explicit.
+
+## Intent and success criteria
+
+- Use this skill for App Router routes, layouts, metadata, rendering, and React Server/Client boundaries.
+- Success means the route follows existing project composition and remains compatible with the installed Next.js version.
+
+## Workflow and recovery
+
+1. Inspect the route, layout, caller tree, package versions, and relevant tests.
+2. Decide whether rendering is static, interactive, or mixed; keep the client boundary smallest.
+3. Implement the route/component change without introducing a new backend or commerce architecture.
+4. Run `pnpm lint`, then `pnpm typecheck`, `pnpm build`, and relevant Playwright checks when warranted.
+5. On failure, isolate the exact build/test evidence, correct it, and rerun focused checks.
+
+## Handoffs and guardrails
+
+- Handoff UI implementation details to the React/Tailwind skills and runtime behavior to Playwright.
+- Ask for human input only when route behavior or architecture is materially ambiguous.
+- Never present an unrun build or browser check as successful.
+
+## Official documentation and version awareness
+
+- Inspect installed versions in `package.json` and `pnpm-lock.yaml`; prefer matching official documentation.
+- [Next.js App Router](https://nextjs.org/docs/app)
+- [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+- [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
+- [Image](https://nextjs.org/docs/app/api-reference/components/image)
+- [Metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+
+The essential behavior remains in this skill; official docs verify version-sensitive APIs.

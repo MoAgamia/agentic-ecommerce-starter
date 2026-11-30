@@ -53,3 +53,12 @@ implement → relevant checks → report
 For substantial UI work, the frontend-developer and tester roles can coordinate, with browser validation for affected flows when browser access is available. If a relevant check fails, use the evidence to make a focused correction; stop after three implementation/verification cycles and report any remaining blocker. Ask for human input only when a product decision, authorization, or qualitative review is needed.
 
 The files under `agents/` are role playbooks with descriptive metadata; they do not guarantee that a matching agent or tool is available. See `AGENTS.md` for repository guidance and role selection.
+
+## Agent operating model
+
+- Begin with a testable intent and concise success criteria.
+- Decompose substantial work; avoid role or orchestration overhead for simple tasks.
+- Preserve handoff state: acceptance criteria, changed files, commands, outcomes, and blockers.
+- Correct evidence-backed failures and stop after three implementation/verification cycles.
+- Ask for human input only for product decisions, authorization, or approval automation cannot determine.
+- Report pass, fail, skipped, and unavailable checks distinctly.

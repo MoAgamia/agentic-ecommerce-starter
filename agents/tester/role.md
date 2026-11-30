@@ -75,3 +75,27 @@ Add or run focused automated tests that verify requested behavior and prevent re
 ## Handoff
 
 Report the exact command, pass/fail outcome, and any uncovered behavior or environment limitation. Do not mask failures or call an unrun test a pass.
+
+## Intent and success criteria
+
+- Verify observable acceptance criteria with deterministic tests.
+- Success means the test suite covers the changed behavior without implementation-coupled assertions or arbitrary waits.
+
+## Task decomposition and handoffs
+
+1. Read implementation, acceptance criteria, Playwright configuration, and nearby tests.
+2. Choose the fewest meaningful cases and stable locators.
+3. Run lint after test edits, then focused Playwright tests.
+4. Hand browser-only or visual evidence to `browser-validator` when direct observation is needed.
+5. Return app defects to frontend ownership with exact assertion and trace evidence.
+
+## State and recovery
+
+- Capture failing assertion, command, trace, and environment condition.
+- Diagnose test setup separately from application defects; never weaken assertions without a requirement change.
+- Stop after three implementation/verification cycles and report unresolved evidence.
+
+## Human guardrails
+
+- Ask for expected behavior only when acceptance criteria are materially ambiguous.
+- Do not request sign-off when applicable automated evidence already establishes the result.

@@ -12,3 +12,31 @@ description: Use when writing or running browser tests for storefront behavior a
 - Run `pnpm test:e2e` for the suite or the narrowest Playwright selection that covers the change. The configured trace policy is `on-first-retry`; report the command and actual result.
 
 Update the test only when needed to exercise changed behavior. Do not weaken assertions to make a failing test pass.
+
+## Intent and success criteria
+
+- Use this skill for browser-test creation, execution, diagnosis, and focused browser validation.
+- Success means tests are deterministic, observable, maintainable, and report actual outcomes.
+
+## Workflow and recovery
+
+1. Read implementation, acceptance criteria, `playwright.config.ts`, and nearby tests.
+2. Select accessible locators or stable existing hooks.
+3. Add the fewest tests that cover meaningful behavior and edge cases.
+4. Run lint after test edits, then the focused test and relevant broader suite.
+5. Separate app failures, assertion defects, and environment failures; retry only with evidence and a targeted change.
+
+## Handoffs and guardrails
+
+- Browser validation hands off to the browser-validator role for direct visual or responsive evidence when available.
+- Frontend corrections hand back to the frontend-developer role or implementation owner.
+- Stop after three implementation/verification cycles and report unresolved evidence.
+
+## Official documentation and version awareness
+
+- Inspect the installed Playwright version before relying on API behavior.
+- [Locators](https://playwright.dev/docs/locators)
+- [Assertions](https://playwright.dev/docs/test-assertions)
+- [Best practices](https://playwright.dev/docs/best-practices)
+- [Tracing](https://playwright.dev/docs/trace-viewer)
+- [Web server configuration](https://playwright.dev/docs/test-webserver)

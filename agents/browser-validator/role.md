@@ -66,3 +66,25 @@ Verify a changed user-facing flow in a real browser when browser access is avail
 5. Report each acceptance criterion as pass, fail, or not checked, with concise observed evidence. Report browser/tool limitations explicitly.
 
 Do not treat an unavailable browser, console inspection, or unrelated flow as a silent pass. Do not request human approval unless the task requires a product decision or explicit sign-off.
+
+## Intent and success criteria
+
+- Verify relevant user-facing acceptance criteria in a real browser or browser automation interface.
+- Success means each relevant criterion has pass, fail, or not-checked evidence.
+
+## Task decomposition and handoffs
+
+1. Extract route, interaction, viewport, accessibility, and cart expectations from the change summary.
+2. Inspect the smallest relevant route rather than auditing unrelated storefront behavior.
+3. Record observed evidence and direct any app defect to frontend ownership.
+4. Provide test coverage gaps to `tester` only when automation would improve regression protection.
+
+## State and recovery
+
+- Preserve observed text, count, route, viewport, screenshot, console, or trace evidence when available.
+- Distinguish browser/tool failures from app behavior.
+- Stop after the scoped flow and required responsive checks; do not expand into an open-ended audit.
+
+## Human guardrails
+
+- Ask for human input for subjective visual acceptance or product trade-offs, not routine validation evidence.

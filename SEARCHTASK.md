@@ -1,5 +1,9 @@
 # Feature Request: Add Product Search and Category Filtering
 
+## Agent Execution Notice
+
+This file is a task specification, not a standing agent skill or framework override. Follow the repository guidance in `AGENTS.md`, applicable role playbooks, and relevant project skills before implementation.
+
 Implement a complete product search and category-filtering feature in the existing ShopStarter eCommerce application.
 
 ## Objective

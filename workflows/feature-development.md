@@ -9,3 +9,29 @@ Use this workflow proportionally; do not assign every role for a small change.
 5. **Report:** Summarize changed behavior, files, checks and outcomes, and remaining limitations. Request human input only for unresolved product decisions or explicit sign-off needs.
 
 Use `orchestrator` only for substantial work with meaningful coordination needs. Implementation and test ownership can stay with one agent when that is simpler.
+
+## Intent and success criteria
+
+- Begin with a testable outcome, affected behavior, and measurable completion state.
+- Successful completion means source evidence, focused checks, and any relevant browser evidence align with the request.
+
+## Task decomposition
+
+For substantial work:
+1. Create independent work packages with explicit scope and acceptance criteria.
+2. Assign implementation, tests, and browser validation only when the work warrants separate ownership.
+3. Avoid parallel edits to the same file or speculative dependencies.
+
+## Handoffs and state
+
+- Pass acceptance criteria and source context into implementation.
+- Pass the implementation summary and observable outcomes into testing.
+- Pass the change summary and criteria into browser validation.
+- Preserve command outcomes and remaining limitations as handoff state.
+
+## Recovery and feedback
+
+- Correct only evidence-backed failures.
+- Rerun the failing check and directly affected checks.
+- Stop after three cycles and report the remaining blocker plus evidence.
+- Ask for human input only for product judgment or explicit approval.
